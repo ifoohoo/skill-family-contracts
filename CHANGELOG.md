@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.39.3 locale=en baseline=sha256:52fac53099907e44b2db949ef473170d8e8f57adbc7c3f75dc6299749f50641c -->
+## [0.39.3] - 2026-11-29
+
+Lockstep 0.39.3 patch release aligning Contracts 1.23.0 (61 top-level object classes) documentation and consumer contract vector coordinates while preserving full schema, kernel protocol, and error-code compatibility.
+
+### Changed
+
+- Aligns bilingual README Contract counts (1.23.0, 61 top-level object classes) and advances consumer contract vector coordinates to 0.39.3.
+
+### Upgrade Notes
+
+Adopt all five 0.39.3 units in lockstep; no breaking changes to schemas, kernel protocol, or error codes.
+<!-- release-skill:changelog:end version=0.39.3 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.39.2 locale=en baseline=sha256:ab4dd0eba9e6ac3f489d66bd62cd36899e9f9228220ea51260aa841d3516dee6 -->
 ## [0.39.2] - 2026-11-26
 

@@ -6,26 +6,22 @@
 
 # skill-family-contracts
 
-<!-- release-skill:release-version: 0.39.2 -->
+<!-- release-skill:release-version: 0.39.3 -->
 
 机器可执行工程结构和机制协议的唯一权威包。0.22.0 携带 Contracts 1.20.0 规格与 53 类顶层对象。此前已发布的 0.21.0 仍是 Contracts 1.18.0 的 46 类对象，不能把 1.20.0 表面归入该制品。
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.2** (2026-11-26)
+**0.39.3** (2026-11-29)
 
-随 Foundation 0.39.2 锁步候选更新：新增 Contracts 1.23.0 的 session-trace-bundle 与 orchestration-blueprint 两项候选契约（61 类顶层对象），提供确定性封存摘要核验、可观测性禁补零约束与编排图结构不变量校验。
-
-**新增**
-
-- 以 candidate 成熟度登记 session-trace-bundle 与 orchestration-blueprint 两项 JSON Schema 2020-12 契约及校验/封存导出函数。
+随 Foundation 0.39.3 锁步补丁发布：校准中文文档中 Contracts 1.23.0（61 类顶层对象）与公开站点契约示例，保持全部稳定契约、Kernel 协议与错误码兼容。
 
 **变更**
 
-- CONTRACTS_VERSION 前移至 1.23.0，消费方契约测试向量同步对齐 0.39.2。
+- 同步校准中英文 README 中 Contracts 1.23.0（61 类顶层对象）描述与消费方契约测试向量版本坐标 0.39.3。
 
 **升级说明**
 
-五个发布单元锁步采用 0.39.2；既有稳定契约、Kernel 协议与错误码保持完全兼容。
+五个发布单元锁步采用 0.39.3；既有稳定契约、候选契约、Kernel 协议与错误码均无破坏性变更。
 <!-- release-skill:managed:end id=latest-release -->
 
 ## 已发布的 1.20.0 规格
@@ -51,9 +47,9 @@ Contracts 是「定义与登记」层，不是「执行」层。当前本地源�
 
 Schema 验证完全基于 [Ajv](https://ajv.js.org/)（精确版本见 `package.json`），按方言路由到对应 Ajv 类；不实现任何手写 Schema 子集解释器。
 
-## 安装和最小示例
+## 安装与最小示例
 
-在 `0.39.2` 版本尚未正式发布至公共注册表前，需通过本地候选验证方式安装。请将三个工作树包分别打包至同一临时目录，并在新消费者项目中安装这三个精确版本的 `.tgz` 文件。
+在 `0.39.3` 正式发布到公共注册表之前，如需对本地候选工作树做已授权的开发验证，可将三个工作树包打包到同一临时目录，并在新建消费者目录中安装这三个精确版本的 `.tgz` 文件：
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -61,19 +57,19 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.2.tgz" "$pack_dir/skill-family-harness-node-0.39.2.tgz" "$pack_dir/skill-family-engineering-kit-0.39.2.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
 ```
 
-该方式仅用于验证本地候选版本，不要求 `0.39.2` 包已在公共注册表中发布。安装第三方依赖时仍可能访问公共注册表。
+上述步骤仅验证本地候选版本，不要求三个 `0.39.3` 包已在公共注册表上架；安装第三方依赖时仍可能访问公共注册表。
 
-当 `0.39.2` 版本已在公共注册表中正式可用后，可使用以下命令进行安装与操作。
+待 `0.39.3` 在公共注册表正式可用后，直接按精确版本安装：
 
 ```sh
-npm install skill-family-contracts@0.39.2
+npm install skill-family-contracts@0.39.3
 npm info skill-family-contracts --help
 ```
 
-最小示例从空目录开始，演示如何校验一份已登记契约对象。
+最小示例演示如何从空目录起校验一份已登记的契约对象：
 
 ```js
 // 发布后从已安装的消费者目录运行。
@@ -95,7 +91,7 @@ const result = validateDocument(document, {
 if (!result.valid) console.error(result.errorCode);
 ```
 
-以上代码展示了 `validateDocument` 的基本调用中，传入文档与目标 Schema 的 `$id`，返回 `{ valid, errorCode, errors, data }`，其中 `data` 是规范化后的副本，原输入不被修改。
+以上代码展示了 `validateDocument` 的基本调用：传入文档、目标 Schema 的 `$id` 与方言版本，返回 `{ valid, errorCode, errors, data }`，其中 `data` 是规范化后的副本，原输入不被修改。
 
 ## 外置来源权威
 
@@ -304,7 +300,7 @@ import {
 
 以上导入列出了本包稳定公共面；`validateDocument` 与 `runChecks` 是最常用入口。`validateDocument(document, { schemaId | schema, dialect, policy })` 返回 `{ valid, errorCode, errors, data }`；`runChecks({ rules?, registry?, fixtures?, loadSchema? })` 返回 `{ ok, mandatoryCount, budget, results }`；`registerSchema` / `registerProtocol` 返回新登记表副本，重复项分别以 `SFC1003` / `SFC1004` 抛出 `ContractsError`。
 
-`detectDialect(schema)` 在声明缺失或未知时返回 `null`，支持的结果为 `draft-07` 或 `2020-12`。不支持的方言由 `compileSchema` 抛出 `SFC1006`，由 `validateDocument` 以 `errorCode: "SFC1006"` 返回。登记表查询未命中返回 `null`。当前本地登记表的 `schemaVersion=1`、`contractsVersion=1.22.0`、59 类 Schema 与 1 个 Kernel Protocol 以机器源为准；注册函数返回副本且不修改输入，消费方向量身份或精确版本不匹配时报 `SFC1013`。
+`detectDialect(schema)` 在声明缺失或未知时返回 `null`，支持的结果为 `draft-07` 或 `2020-12`。不支持的方言由 `compileSchema` 抛出 `SFC1006`，由 `validateDocument` 以 `errorCode: "SFC1006"` 返回。登记表查询未命中返回 `null`。当前本地登记表的 `schemaVersion=1`、`contractsVersion=1.23.0`、61 类 Schema 与 1 个 Kernel Protocol 以机器源为准；注册函数返回副本且不修改输入，消费方向量身份或精确版本不匹配时报 `SFC1013`。
 
 `project-manifest` 同时支持可选 `internalDependencies` 字段：每个依赖既可保留向下兼容的精确 `"x.y.z"` 字符串，也可声明 `{ major, minVersion, verifiedCeiling? }`（`major: 0` 对应 `0.x` 轨道，`major: N` 对应 `N.x` 轨道）。纯函数 `parseExactSemver`、`compareExactSemver`、`validateInternalDependencySpec`、`validateInternalDependencyMap`、`validateInternalDependencyResolutionReceipt` 与 `describeInternalDependencyResolutionReceipt` 在无外部 I/O 的前提下完成范围与会话收据自绑定校验。
 
@@ -339,7 +335,7 @@ import {
 
 ### Capability selection
 
-- `foundation.contracts.object-validation`：Ajv 双方言校验当前本地合同源码已登记的全部 59 类顶层对象。
+- `foundation.contracts.object-validation`：Ajv 双方言校验当前本地合同源码已登记的全部 61 类顶层对象。
 - `foundation.contracts.task-handoff-envelope`：跨技能族协作请求的任务范围、方法选排、允许写集与摘要绑定上游制品交接信封契约。
 - `foundation.contracts.registry-protocol`：Schema `$id` 与协议名登记查询。
 - `foundation.contracts.kernel-protocol`：operation-request/result 协议。
@@ -370,7 +366,7 @@ import {
 
 ### Architectural invariants
 
-- 当前本地源码的 59 类顶层对象集合固定，新增需 ADR，错误码冻结不漂移。已发布的 0.21.0 包仍停留在 Contracts 1.18.0 的 46 类对象表面。
+- 当前本地源码的 61 类顶层对象集合固定，新增需 ADR，错误码冻结不漂移。已发布的 0.21.0 包仍停留在 Contracts 1.18.0 的 46 类对象表面。
 - 校验器仅 Ajv 8.20.0（精确 pin），不接受其他实现。
 
 ### Route elsewhere when

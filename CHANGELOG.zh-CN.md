@@ -1,5 +1,20 @@
 # 变更日志
 
+<!-- release-skill:changelog:start version=0.39.3 locale=zh-CN baseline=sha256:6747ca16d9f108d5bbbdae8b7c25d6538691cda55afd4914aa8c80f3bf62d463 -->
+## [0.39.3] - 2026-11-29
+
+随 Foundation 0.39.3 锁步补丁发布：校准中文文档中 Contracts 1.23.0（61 类顶层对象）与公开站点契约示例，保持全部稳定契约、Kernel 协议与错误码兼容。
+
+### 变更
+
+- 同步校准中英文 README 中 Contracts 1.23.0（61 类顶层对象）描述与消费方契约测试向量版本坐标 0.39.3。
+
+### 升级说明
+
+五个发布单元锁步采用 0.39.3；既有稳定契约、候选契约、Kernel 协议与错误码均无破坏性变更。
+<!-- release-skill:changelog:end version=0.39.3 locale=zh-CN -->
+
+
 <!-- release-skill:changelog:start version=0.39.2 locale=zh-CN baseline=sha256:4815f06622ea98c42074e3e160456b34a30b7502c9e84adec0c46b8e254cf4cf -->
 ## [0.39.2] - 2026-11-26
 

@@ -5,26 +5,22 @@
 
 # skill-family-contracts
 
-<!-- release-skill:release-version: 0.39.2 -->
+<!-- release-skill:release-version: 0.39.3 -->
 
 The single authoritative package of machine-executable engineering structure and mechanism protocols. The 0.22.0 package carries the Contracts 1.20.0 specification with 53 top-level objects. The earlier published 0.21.0 package keeps Contracts 1.18.0 and 46 objects; do not attribute the 1.20.0 surface to that artifact.
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.2** (2026-11-26)
+**0.39.3** (2026-11-29)
 
-Lockstep 0.39.2 candidate update adding Contracts 1.23.0 session-trace-bundle and orchestration-blueprint candidate contracts (61 top-level objects) with deterministic seal verification, no-zero-fill observability invariants, and blueprint graph structural checks.
-
-**Added**
-
-- Registers candidate session-trace-bundle and orchestration-blueprint JSON Schema 2020-12 contracts and validation/sealing helpers.
+Lockstep 0.39.3 patch release aligning Contracts 1.23.0 (61 top-level object classes) documentation and consumer contract vector coordinates while preserving full schema, kernel protocol, and error-code compatibility.
 
 **Changed**
 
-- Advances CONTRACTS_VERSION to 1.23.0 and aligns consumer contract vectors to 0.39.2.
+- Aligns bilingual README Contract counts (1.23.0, 61 top-level object classes) and advances consumer contract vector coordinates to 0.39.3.
 
 **Upgrade Notes**
 
-Adopt all 0.39.2 units in lockstep. Existing stable schemas, kernel protocol, and error codes remain compatible.
+Adopt all five 0.39.3 units in lockstep; no breaking changes to schemas, kernel protocol, or error codes.
 <!-- release-skill:managed:end id=latest-release -->
 
 ## Published 1.20.0 Specification
@@ -50,9 +46,9 @@ Schema validation is based entirely on [Ajv](https://ajv.js.org/) (exact version
 
 ## Installation and Minimal Example
 
-Before formal publication, a caller may need authorized development verification of a local 0.39.2 source candidate. Historically, version 0.39.0 remains the published four-unit release.
+Before formal publication, a caller may need authorized development verification of a local 0.39.3 source candidate. Historically, version 0.39.2 remains the previous published lockstep release.
 
-To verify the unpublished working tree, pack all three working-tree packages into one temporary directory and install those exact 0.39.2 tarballs in a new consumer project:
+To verify the unpublished working tree, pack all three working-tree packages into one temporary directory and install those exact 0.39.3 tarballs in a new consumer project:
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -60,15 +56,15 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.2.tgz" "$pack_dir/skill-family-harness-node-0.39.2.tgz" "$pack_dir/skill-family-engineering-kit-0.39.2.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
 ```
 
-This process verifies the local candidate without requiring the three 0.39.2 packages to be published in the registry. Installing third-party dependencies may still contact the registry.
+This process verifies the local candidate without requiring the three 0.39.3 packages to be published in the registry. Installing third-party dependencies may still contact the registry.
 
-Only after the exact version 0.39.2 is formally available in the registry do the following installation and help commands apply:
+Only after the exact version 0.39.3 is formally available in the registry do the following installation and help commands apply:
 
 ```sh
-npm install skill-family-contracts@0.39.2
+npm install skill-family-contracts@0.39.3
 npm info skill-family-contracts --help
 ```
 
@@ -309,7 +305,7 @@ import {
 
 The imports above list the stable public surface of this package; `validateDocument` and `runChecks` are the most commonly used entry points. `validateDocument(document, { schemaId | schema, dialect, policy })` returns `{ valid, errorCode, errors, data }`; `runChecks({ rules?, registry?, fixtures?, loadSchema? })` returns `{ ok, mandatoryCount, budget, results }`; `registerSchema` / `registerProtocol` return a new registry copy, throwing `ContractsError` with `SFC1003` / `SFC1004` respectively on duplicates.
 
-`detectDialect(schema)` returns `draft-07`, `2020-12`, or `null` when the declaration is absent or unknown. `compileSchema` throws `SFC1006` for an unsupported dialect; `validateDocument` reports the same condition as `errorCode: "SFC1006"`. Registry lookup functions return `null` on a miss. The current local registry is `schemaVersion=1`, `contractsVersion=1.22.0`, with 59 registered Schemas and one Kernel Protocol. Registration returns a copied registry and leaves the input unchanged; consumer vector identity or exact-version mismatches fail with `SFC1013`.
+`detectDialect(schema)` returns `draft-07`, `2020-12`, or `null` when the declaration is absent or unknown. `compileSchema` throws `SFC1006` for an unsupported dialect; `validateDocument` reports the same condition as `errorCode: "SFC1006"`. Registry lookup functions return `null` on a miss. The current local registry is `schemaVersion=1`, `contractsVersion=1.23.0`, with 61 registered Schemas and one Kernel Protocol. Registration returns a copied registry and leaves the input unchanged; consumer vector identity or exact-version mismatches fail with `SFC1013`.
 
 `project-manifest` also accepts optional `internalDependencies` mapping package names to either legacy exact `"x.y.z"` strings or fixed-major range objects `{ major, minVersion, verifiedCeiling? }` (`major: 0` for `0.x`, `major: N` for `N.x`). Pure helpers `parseExactSemver`, `compareExactSemver`, `validateInternalDependencySpec`, `validateInternalDependencyMap`, `validateInternalDependencyResolutionReceipt`, and `describeInternalDependencyResolutionReceipt` validate ranges and self-binding session receipts without I/O.
 
@@ -344,7 +340,7 @@ On validation failure `errorCode` is `SFC1001` (SCHEMA_VALIDATION_FAILED, docume
 
 ### Capability selection
 
-- `foundation.contracts.object-validation`: Ajv dual-dialect validation of all 59 registered top-level object classes in the current local contract source.
+- `foundation.contracts.object-validation`: Ajv dual-dialect validation of all 61 registered top-level object classes in the current local contract source.
 - `foundation.contracts.task-handoff-envelope`: closed task scope, method selection/exclusion, write-set, and digest-bound upstream artifact handoff envelope across skill families.
 - `foundation.contracts.registry-protocol`: Schema `$id` and protocol-name registry query.
 - `foundation.contracts.kernel-protocol`: operation-request/result protocol.
@@ -375,7 +371,7 @@ On validation failure `errorCode` is `SFC1001` (SCHEMA_VALIDATION_FAILED, docume
 
 ### Architectural invariants
 
-- The set of 59 top-level object classes in the current local source is fixed; additions require an ADR, and the error-code freeze does not drift. The published 0.21.0 package remains on the 46-object Contracts 1.18.0 surface.
+- The set of 61 top-level object classes in the current local source is fixed; additions require an ADR, and the error-code freeze does not drift. The published 0.21.0 package remains on the 46-object Contracts 1.18.0 surface.
 - The validator is exclusively Ajv 8.20.0 (exact pin); no other implementation is accepted.
 
 ### Route elsewhere when
