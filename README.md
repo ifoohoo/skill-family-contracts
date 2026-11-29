@@ -5,22 +5,22 @@
 
 # skill-family-contracts
 
-<!-- release-skill:release-version: 0.39.3 -->
+<!-- release-skill:release-version: 0.39.4 -->
 
 The single authoritative package of machine-executable engineering structure and mechanism protocols. The 0.22.0 package carries the Contracts 1.20.0 specification with 53 top-level objects. The earlier published 0.21.0 package keeps Contracts 1.18.0 and 46 objects; do not attribute the 1.20.0 surface to that artifact.
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.3** (2026-11-29)
+**0.39.4** (2026-11-30)
 
-Lockstep 0.39.3 patch release aligning Contracts 1.23.0 (61 top-level object classes) documentation and consumer contract vector coordinates while preserving full schema, kernel protocol, and error-code compatibility.
+Lockstep 0.39.4 release advancing consumer contract vector coordinates while preserving full Contracts 1.23.0 (61 top-level object classes) schema, kernel protocol, and error-code compatibility.
 
 **Changed**
 
-- Aligns bilingual README Contract counts (1.23.0, 61 top-level object classes) and advances consumer contract vector coordinates to 0.39.3.
+- Advances consumer contract vector coordinates to 0.39.4 in lockstep with no schema or protocol changes.
 
 **Upgrade Notes**
 
-Adopt all five 0.39.3 units in lockstep; no breaking changes to schemas, kernel protocol, or error codes.
+Adopt all five 0.39.4 units in lockstep; no breaking changes to schemas, kernel protocol, or error codes.
 <!-- release-skill:managed:end id=latest-release -->
 
 ## Published 1.20.0 Specification
@@ -46,9 +46,9 @@ Schema validation is based entirely on [Ajv](https://ajv.js.org/) (exact version
 
 ## Installation and Minimal Example
 
-Before formal publication, a caller may need authorized development verification of a local 0.39.3 source candidate. Historically, version 0.39.2 remains the previous published lockstep release.
+Before formal publication, a caller may need authorized development verification of a local 0.39.4 source candidate. Historically, version 0.39.3 remains the previous published lockstep release.
 
-To verify the unpublished working tree, pack all three working-tree packages into one temporary directory and install those exact 0.39.3 tarballs in a new consumer project:
+To verify the unpublished working tree, pack all three working-tree packages into one temporary directory and install those exact 0.39.4 tarballs in a new consumer project:
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -56,15 +56,15 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.4.tgz" "$pack_dir/skill-family-harness-node-0.39.4.tgz" "$pack_dir/skill-family-engineering-kit-0.39.4.tgz")
 ```
 
-This process verifies the local candidate without requiring the three 0.39.3 packages to be published in the registry. Installing third-party dependencies may still contact the registry.
+This process verifies the local candidate without requiring the three 0.39.4 packages to be published in the registry. Installing third-party dependencies may still contact the registry.
 
-Only after the exact version 0.39.3 is formally available in the registry do the following installation and help commands apply:
+Only after the exact version 0.39.4 is formally available in the registry do the following installation and help commands apply:
 
 ```sh
-npm install skill-family-contracts@0.39.3
+npm install skill-family-contracts@0.39.4
 npm info skill-family-contracts --help
 ```
 

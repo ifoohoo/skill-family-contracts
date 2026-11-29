@@ -1,0 +1,15 @@
+version: 0.39.4
+date: 2026-11-30
+locales:
+  zh-CN:
+    summary: 随 Foundation 0.39.4 锁步前移发布：同步消费方契约测试向量版本坐标至 0.39.4，保持 Contracts 1.23.0（61 类顶层对象）全部契约、内核协议与错误码兼容。
+    upgradeNotes: 五个发布单元锁步采用 0.39.4；既有稳定契约、候选契约、Kernel 协议与错误码均无破坏性变更。
+    changes:
+      changed:
+        - 同步前移消费方契约测试向量版本坐标至 0.39.4（Contracts 1.23.0 共 61 类顶层对象无结构变更）。
+  en:
+    summary: Lockstep 0.39.4 release advancing consumer contract vector coordinates while preserving full Contracts 1.23.0 (61 top-level object classes) schema, kernel protocol, and error-code compatibility.
+    upgradeNotes: Adopt all five 0.39.4 units in lockstep; no breaking changes to schemas, kernel protocol, or error codes.
+    changes:
+      changed:
+        - Advances consumer contract vector coordinates to 0.39.4 in lockstep with no schema or protocol changes.

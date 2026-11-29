@@ -6,22 +6,22 @@
 
 # skill-family-contracts
 
-<!-- release-skill:release-version: 0.39.3 -->
+<!-- release-skill:release-version: 0.39.4 -->
 
 机器可执行工程结构和机制协议的唯一权威包。0.22.0 携带 Contracts 1.20.0 规格与 53 类顶层对象。此前已发布的 0.21.0 仍是 Contracts 1.18.0 的 46 类对象，不能把 1.20.0 表面归入该制品。
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.3** (2026-11-29)
+**0.39.4** (2026-11-30)
 
-随 Foundation 0.39.3 锁步补丁发布：校准中文文档中 Contracts 1.23.0（61 类顶层对象）与公开站点契约示例，保持全部稳定契约、Kernel 协议与错误码兼容。
+随 Foundation 0.39.4 锁步前移发布：同步消费方契约测试向量版本坐标至 0.39.4，保持 Contracts 1.23.0（61 类顶层对象）全部契约、内核协议与错误码兼容。
 
 **变更**
 
-- 同步校准中英文 README 中 Contracts 1.23.0（61 类顶层对象）描述与消费方契约测试向量版本坐标 0.39.3。
+- 同步前移消费方契约测试向量版本坐标至 0.39.4（Contracts 1.23.0 共 61 类顶层对象无结构变更）。
 
 **升级说明**
 
-五个发布单元锁步采用 0.39.3；既有稳定契约、候选契约、Kernel 协议与错误码均无破坏性变更。
+五个发布单元锁步采用 0.39.4；既有稳定契约、候选契约、Kernel 协议与错误码均无破坏性变更。
 <!-- release-skill:managed:end id=latest-release -->
 
 ## 已发布的 1.20.0 规格
@@ -49,7 +49,7 @@ Schema 验证完全基于 [Ajv](https://ajv.js.org/)（精确版本见 `package.
 
 ## 安装与最小示例
 
-在 `0.39.3` 正式发布到公共注册表之前，如需对本地候选工作树做已授权的开发验证，可将三个工作树包打包到同一临时目录，并在新建消费者目录中安装这三个精确版本的 `.tgz` 文件：
+在 `0.39.4` 正式发布到公共注册表之前，如需对本地候选工作树做已授权的开发验证，可将三个工作树包打包到同一临时目录，并在新建消费者目录中安装这三个精确版本的 `.tgz` 文件：
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -57,15 +57,15 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.4.tgz" "$pack_dir/skill-family-harness-node-0.39.4.tgz" "$pack_dir/skill-family-engineering-kit-0.39.4.tgz")
 ```
 
-上述步骤仅验证本地候选版本，不要求三个 `0.39.3` 包已在公共注册表上架；安装第三方依赖时仍可能访问公共注册表。
+上述步骤仅验证本地候选版本，不要求三个 `0.39.4` 包已在公共注册表上架；安装第三方依赖时仍可能访问公共注册表。
 
-待 `0.39.3` 在公共注册表正式可用后，直接按精确版本安装：
+待 `0.39.4` 在公共注册表正式可用后，直接按精确版本安装：
 
 ```sh
-npm install skill-family-contracts@0.39.3
+npm install skill-family-contracts@0.39.4
 npm info skill-family-contracts --help
 ```
 
