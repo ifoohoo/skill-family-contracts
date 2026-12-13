@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.39.5 locale=en baseline=sha256:ea81f06f1c5e6d6731e3cdfb3b1870054432badc43ba56120888edf35495590e -->
+## [0.39.5] - 2026-12-13
+
+Lockstep 0.39.5 release advancing consumer contract vector coordinates while preserving full Contracts 1.23.0 (61 top-level object classes) schema, kernel protocol, and error-code compatibility.
+
+### Changed
+
+- Advances consumer contract vector coordinates to 0.39.5 in lockstep with no schema or protocol changes.
+
+### Upgrade Notes
+
+Adopt all five 0.39.5 units in lockstep; no breaking changes to schemas, kernel protocol, or error codes.
+<!-- release-skill:changelog:end version=0.39.5 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.39.4 locale=en baseline=sha256:a4a14d134f4b2734ba06b1b8cedc1230897d76d92b03534f4cb0ab030afd12f8 -->
 ## [0.39.4] - 2026-11-30
 

@@ -6,7 +6,7 @@ import { ContractsError } from "./errors.mjs";
 import { validateDocument } from "./validator.mjs";
 
 /** Exact Foundation release coordinate consumed by public contract vectors. */
-export const FOUNDATION_PACKAGE_VERSION = "0.39.4";
+export const FOUNDATION_PACKAGE_VERSION = "0.39.5";
 /** Stable identity for all vector/package identity mismatches. */
 export const SFC1013 = "SFC1013";
 /** Public Schema identity carried by every consumer contract vector. */

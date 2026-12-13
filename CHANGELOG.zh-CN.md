@@ -1,5 +1,20 @@
 # 变更日志
 
+<!-- release-skill:changelog:start version=0.39.5 locale=zh-CN baseline=sha256:553a86e73fda48139f485ff47f8a319fbec99e7d36be9e360ae72391a63f59bc -->
+## [0.39.5] - 2026-12-13
+
+随 Foundation 0.39.5 锁步前移发布：同步消费方契约测试向量版本坐标至 0.39.5，保持 Contracts 1.23.0（61 类顶层对象）全部契约、内核协议与错误码兼容。
+
+### 变更
+
+- 同步前移消费方契约测试向量版本坐标至 0.39.5（Contracts 1.23.0 共 61 类顶层对象无结构变更）。
+
+### 升级说明
+
+五个发布单元锁步采用 0.39.5；既有稳定契约、候选契约、Kernel 协议与错误码均无破坏性变更。
+<!-- release-skill:changelog:end version=0.39.5 locale=zh-CN -->
+
+
 <!-- release-skill:changelog:start version=0.39.4 locale=zh-CN baseline=sha256:8e7282b2ce751771d8fee1df820157fc0f2ac6109fe785e847587d0028046b1c -->
 ## [0.39.4] - 2026-11-30
 
